@@ -1,0 +1,16 @@
+{
+  "name": "Ертегілер әлемі",
+  "short_name": "Ертегілер",
+  "description": "1–6 жастағы балаларға арналған қазақ тіліндегі сиқырлы ертегілер әлемі",
+  "lang": "kk",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e7f5ff",
+  "theme_color": "#2e8ff0",
+  "icons": [
+    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "img/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

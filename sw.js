@@ -1,5 +1,5 @@
 /* «Ертегілер әлемі» — офлайн жұмыс (service worker) */
-const SHELL = 'ea-shell-v2', AUDIO = 'ea-audio-v1', FONTS = 'ea-fonts-v1';
+const SHELL = 'ea-shell-v3', AUDIO = 'ea-audio-v1', FONTS = 'ea-fonts-v1';
 const FILES = ['./', 'index.html', 'css/style.css', 'js/config.js', 'js/data.js', 'audio/manifest.js', 'js/art.js', 'js/core.js',
   'js/pages-main.js', 'js/pages-more.js', 'js/lullaby.js', 'manifest.webmanifest', 'img/icon.svg', 'img/icon-192.png', 'img/icon-512.png'];
 

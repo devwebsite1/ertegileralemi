@@ -774,7 +774,7 @@
         <div class="par-grid">
           <section class="pbox"><h2>🤟 Ым-ишара бейнелері</h2><p class="muted">Әр ертегіге қазақ ым-ишара тіліндегі бейненің сілтемесін (YouTube немесе .mp4) қосыңыз. Ертегі оқылғанда ол бөлек терезеде көрсетіледі.</p>
             <div class="sign-list">${D.stories.map(s => `<label><span>${esc(s.t)}</span><input data-sign="${s.id}" value="${esc(parent.sign[s.id] || '')}" placeholder="https://youtu.be/..."></label>`).join('')}</div></section>
-          <section class="pbox"><h2>🌙 Бесік жыры (YouTube)</h2><p class="muted">Сайттың өз әуендері интернетсіз әрі жарнамасыз ойнайды. Қаласаңыз, өзіңіз таңдаған бесік жырының YouTube сілтемесін қосыңыз — ол «Бесік жыры» бетінде көрсетіледі.</p>
+          <section class="pbox"><h2>🌙 Бесік жыры (YouTube)</h2><p class="muted">«Бесік жыры» бетінде әдепкі бесік жыры ойнайды. Басқа бейне қойғыңыз келсе, оның YouTube сілтемесін осында жазыңыз (бос қалдырсаңыз, әдепкі бейне ойнайды).</p>
             <label class="fl">YouTube сілтемесі<input id="lullYt" value="${esc(parent.lullaby || '')}" placeholder="https://youtu.be/..."></label></section>
           <section class="pbox"><h2>🤖 Онлайн ЖИ (міндетті емес)</h2>
             <p class="muted">Сайт ЖИ-ді әдепкіде интернетсіз, қауіпсіз шаблондар арқылы қолданады. Қаласаңыз, нағыз тілдік модельді қосуға болады — кілт тек осы құрылғыда сақталады.</p>

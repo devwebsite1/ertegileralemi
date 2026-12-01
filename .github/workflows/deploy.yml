@@ -1,0 +1,60 @@
+# «Ертегілер әлемі» — қазақша дауыстарды жасап (Айгүл, Дәулет), сайтты GitHub Pages-ке жариялау
+name: Ертегілер әлемі — дыбыстау және жариялау
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: edge-tts және ffmpeg орнату
+        run: |
+          pip install --upgrade edge-tts
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - name: Бұрын жасалған дыбыстарды қалпына келтіру (кэш)
+        uses: actions/cache@v4
+        with:
+          path: |
+            audio/f
+            audio/m
+          key: ertegi-audio-v1-${{ hashFiles('js/data.js', 'tools/make_audio.py') }}
+          restore-keys: |
+            ertegi-audio-v1-
+
+      - name: Қазақша дауыстарды жасау (Айгүл — қыз, Дәулет — ұл)
+        run: python tools/make_audio.py --clean
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: .
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

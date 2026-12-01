@@ -90,6 +90,7 @@
               <a class="act" href="#/draw"><span class="circ cc2"><span>🎨</span></span><b>Сурет салу</b></a>
               <a class="act" href="#/speech"><span class="circ cc3"><span>🗣️</span></span><b>Сөйлеу жаттығулары</b></a>
               <a class="act" href="#/assistant"><span class="circ cc4"><span>🐧</span></span><b>Сүйкімді Пингвин</b></a>
+              <a class="act" href="#/besik"><span class="circ cc5"><span>🌙</span></span><b>Бесік жыры</b></a>
             </div>
           </div>
         </div>

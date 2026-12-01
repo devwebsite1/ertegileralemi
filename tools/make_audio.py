@@ -95,6 +95,9 @@ def collect(d):
         owl.append(t["n"])
 
     narr.append(d["say"]["voice_m"])
+    if d.get("lullaby"):
+        narr.append(d["lullaby"]["t"])
+        narr.extend(d["lullaby"]["lines"])
     owl.extend(d["say"].values())
     owl.extend(d["names"].values())
     owl.extend(d.get("labels", []))

@@ -746,7 +746,7 @@
       if (!p.created.length) recs.push('«Ертегі құрастыру» бөлімі баланың қиялы мен шығармашылығын дамытады.');
       if (p.speech < 10) recs.push('«Сөйлеу жаттығулары» бөлімінде қазақ тіліне тән дыбыстарды (Қ, Ғ, Ң, Ө, Ұ, Ү, І) жаттықтырыңыз.');
       if (!recs.length) recs.push('Тамаша нәтиже! Жаңа жас санатындағы ертегілерді байқап көріңіз.');
-      const T = { story: '🎧 Ертегі тыңдады', tasks: '🧩 Тапсырма орындады', create: '🪄 Ертегі құрастырды', draw: '🎨 Сурет салды', ask: '❓ Сұрақ қойды' };
+      const T = { lullaby: '🌙 Бесік жырын тыңдады', story: '🎧 Ертегі тыңдады', tasks: '🧩 Тапсырма орындады', create: '🪄 Ертегі құрастырды', draw: '🎨 Сурет салды', ask: '❓ Сұрақ қойды' };
       const parent = store.data.parent;
       return `
       <div class="wrap parents">
@@ -774,6 +774,8 @@
         <div class="par-grid">
           <section class="pbox"><h2>🤟 Ым-ишара бейнелері</h2><p class="muted">Әр ертегіге қазақ ым-ишара тіліндегі бейненің сілтемесін (YouTube немесе .mp4) қосыңыз. Ертегі оқылғанда ол бөлек терезеде көрсетіледі.</p>
             <div class="sign-list">${D.stories.map(s => `<label><span>${esc(s.t)}</span><input data-sign="${s.id}" value="${esc(parent.sign[s.id] || '')}" placeholder="https://youtu.be/..."></label>`).join('')}</div></section>
+          <section class="pbox"><h2>🌙 Бесік жыры (YouTube)</h2><p class="muted">Сайттың өз әуендері интернетсіз әрі жарнамасыз ойнайды. Қаласаңыз, өзіңіз таңдаған бесік жырының YouTube сілтемесін қосыңыз — ол «Бесік жыры» бетінде көрсетіледі.</p>
+            <label class="fl">YouTube сілтемесі<input id="lullYt" value="${esc(parent.lullaby || '')}" placeholder="https://youtu.be/..."></label></section>
           <section class="pbox"><h2>🤖 Онлайн ЖИ (міндетті емес)</h2>
             <p class="muted">Сайт ЖИ-ді әдепкіде интернетсіз, қауіпсіз шаблондар арқылы қолданады. Қаласаңыз, нағыз тілдік модельді қосуға болады — кілт тек осы құрылғыда сақталады.</p>
             <label class="fl">Қызмет<select id="aiProv"><option value="gemini" ${parent.provider !== 'openai' ? 'selected' : ''}>Google Gemini (тегін кілт: aistudio.google.com)</option><option value="openai" ${parent.provider === 'openai' ? 'selected' : ''}>OpenAI-үйлесімді API</option></select></label>
@@ -801,6 +803,7 @@
       const g = $('#gateF');
       if (g) { $('#gateA').focus(); g.onsubmit = e => { e.preventDefault(); if (+$('#gateA').value === P.parents.ans) { sessionStorage.setItem('ea-parent', '1'); EA.render(); } else { EA.toast('Қате жауап', '🔒'); $('#gateA').value = ''; } }; return; }
       $$('.kid[data-id]').forEach(b => b.onclick = () => { store.use(b.dataset.id); EA.render(); });
+      $('#lullYt').onchange = e => { store.data.parent.lullaby = e.target.value.trim(); store.save(); EA.toast('Сақталды', '🌙'); };
       $$('[data-sign]').forEach(i => i.onchange = () => { store.data.parent.sign[i.dataset.sign] = i.value.trim(); store.save(); EA.toast('Сақталды', '🤟'); });
       const prov = $('#aiProv'), urlRow = $('#aiUrlRow');
       const syncRow = () => { urlRow.hidden = prov.value !== 'openai'; }; syncRow(); prov.onchange = syncRow;
